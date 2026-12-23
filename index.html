@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <strong class="brand">RupeeRadar</strong>
+      <nav>
+        <a href="#dashboard">▦ <span>Dashboard</span></a>
+        <a href="#add">＋ <span>Add expense</span></a>
+        <a href="#expenses">☰ <span>Expenses</span></a>
+      </nav>
+    </aside>
+
+    <main>
+      <header>
+        <h1 id="pageTitle">Dashboard</h1>
+        <button id="refreshBtn" class="btn ghost">↻ Refresh</button>
+      </header>
+      <p id="status" class="status" role="status"></p>
+
+      <section id="dashboard" class="view">
+        <div class="stats">
+          <div class="stat primary">Total expenses<b id="total">–</b></div>
+          <div class="stat">Transactions<b id="count">–</b></div>
+          <div class="stat">Average expense<b id="average">–</b></div>
+        </div>
+        <div class="grid">
+          <div class="panel">
+            <h2>Monthly overview</h2>
+            <div id="monthly"></div>
+          </div>
+          <div class="panel">
+            <h2>By category</h2>
+            <div id="categories"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Recent transactions</h2>
+          <ul id="recent"></ul>
+        </div>
+      </section>
+
+      <section id="add" class="view">
+        <form id="expenseForm" class="panel form" novalidate>
+          <label>Title<input name="title" maxlength="100" required /></label>
+          <label
+            >Amount (₹)<input
+              name="amount"
+              type="number"
+              min="0.01"
+              step="0.01"
+              required
+          /></label>
+          <label
+            >Category<select name="category" required>
+              <option value="">Choose a category</option>
+            </select></label
+          >
+          <label
+            >Expense date<input name="expense_date" type="date" required
+          /></label>
+          <label class="wide"
+            >Description<textarea
+              name="description"
+              rows="3"
+              maxlength="500"
+            ></textarea>
+          </label>
+          <p id="formError" class="error wide" role="alert"></p>
+          <button id="saveBtn" class="btn wide">Add expense</button>
+        </form>
+      </section>
+
+      <section id="expenses" class="view">
+        <div class="panel filters">
+          <label
+            >Search<input
+              id="search"
+              type="search"
+              placeholder="Title or description"
+          /></label>
+          <label
+            >Category<select id="filterCategory">
+              <option value="">All categories</option>
+            </select></label
+          >
+          <label>From<input id="from" type="date" /></label>
+          <label>To<input id="to" type="date" /></label>
+          <label
+            >Sort by<select id="sort">
+              <option value="date-desc">Newest first</option>
+              <option value="date-asc">Oldest first</option>
+              <option value="amount-desc">Highest amount</option>
+              <option value="amount-asc">Lowest amount</option>
+            </select></label
+          >
+          <button id="clearBtn" class="btn ghost">Clear filters</button>
+        </div>
+        <div class="panel scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="empty" class="muted"></p>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="details">
+      <h2>Expense details</h2>
+      <dl id="detailsList"></dl>
+      <form method="dialog"><button class="btn">Close</button></form>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
